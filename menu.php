@@ -19,29 +19,34 @@ if($conn) {
 }
 // Coupe la connexion à la fin pour éviter de surcharger le système de BDD.
 
-$_COOKIES['email'];
-
+$vf = mysqli_query($conn, "SELECT nom FROM compte where '".$_COOKIE['email']."' = email");
+$usr = mysqli_fetch_assoc($vf);
 mysqli_close($conn);
 ?>
 
 
 <body>
-
-<h1><div class = 'h-titre'>
-Rocket League Manager
-</div></h1>
-<?php
-
-?>
-<br><br><br><br><br>
-<div id = "page">
-    <div class = "tableau">
-        <div class = "h-colonnehaut">
-            Tableau de bord
+    <h1>
+        <div class = 'h-titre'>
+            Rocket League Manager
         </div>
-        <a class = "h-colonnebas" href = "calendrier.php"> Calendrier </a>       
-        <a class = "h-colonnebas" href = "stat.php"> Statistiques </a>         
-        <a class = "h-colonnebas" href = "carrière.php"> Carrière </a> 
+    </h1>
+    <h3>
+        <div class = "club">
+            <?php
+                echo $usr["nom"];
+            ?>
+        </div>
+    </h3>
+    <br><br><br><br><br>
+    <div id = "page">
+        <div class = "tableau">
+            <div class = "h-colonnehaut">
+                Tableau de bord
+            </div>
+            <a class = "h-colonnebas" href = "calendrier.php"> Calendrier </a>       
+            <a class = "h-colonnebas" href = "stat.php"> Statistiques </a>         
+            <a class = "h-colonnebas" href = "carrière.php"> Carrière </a> 
     </div>
 
     <div class = "tableau">
@@ -51,17 +56,17 @@ Rocket League Manager
         <a class = "h-colonnebas" href = "equipe.php"> Equipe </a>       
         <a class = "h-colonnebas" href = "entrainement.php"> Entrainement </a>         
         <a class = "h-colonnebas" href = "competition.php"> Competition </a>
-        
+            
     </div>
 
 
     <div class = "tableau">
-            <div class = "h-colonnehaut">
-                Gestion de l'organisation
-            </div>
-            <a class = "h-colonnebas" href = "recrutement.php" >  Recrutement </a>       
-            <a class = "h-colonnebas" href = "média-communauté.php" >  Média et communauté </a>       
-            <a class = "h-colonnebas" href = "paramètres.php"> Paramètres </a>
+        <div class = "h-colonnehaut">
+            Gestion de l'organisation
+        </div>
+        <a class = "h-colonnebas" href = "recrutement.php" >  Recrutement </a>       
+        <a class = "h-colonnebas" href = "média-communauté.php" >  Média et communauté </a>       
+        <a class = "h-colonnebas" href = "paramètres.php"> Paramètres </a>
     </div>
 </div>
 
